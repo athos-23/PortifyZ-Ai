@@ -1,0 +1,117 @@
+name: build
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:   # Avvio manuale dal browser GitHub
+
+env:
+  DOTNET_NOLOGO: 'true'
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+  CONFIGURATION: Release
+  PROJECT_NAME: Portify
+
+jobs:
+  build:
+    name: Build & Test (windows-latest)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Show SDK info
+        run: dotnet --info
+
+      - name: Restore
+        run: dotnet restore ${{ env.PROJECT_NAME }}.sln
+
+      - name: Build (Release, AnyCPU - libs + tests)
+        run: dotnet build ${{ env.PROJECT_NAME }}.sln -c ${{ env.CONFIGURATION }} --no-restore /p:Platform=AnyCPU
+
+      - name: Test
+        run: dotnet test ${{ env.PROJECT_NAME }}.sln -c ${{ env.CONFIGURATION }} --no-build --logger "trx;LogFileName=test-results.trx" --collect:"XPlat Code Coverage"
+
+      - name: Publish WPF app (x64, self-contained false)
+        run: |
+          dotnet publish src/Portify.App/Portify.App.csproj `
+            -c ${{ env.CONFIGURATION }} `
+            -r win-x64 `
+            --self-contained false `
+            -p:Platform=x64 `
+            -o artifacts/win-x64
+
+      - name: Publish WPF app (ARM64, self-contained false)
+        run: |
+          dotnet publish src/Portify.App/Portify.App.csproj `
+            -c ${{ env.CONFIGURATION }} `
+            -r win-arm64 `
+            --self-contained false `
+            -p:Platform=ARM64 `
+            -o artifacts/win-arm64
+
+      - name: Zip portable build (x64)
+        run: |
+          Compress-Archive -Path artifacts\win-x64\* -DestinationPath artifacts\Portify-portable-win-x64.zip -Force
+
+      - name: Zip portable build (ARM64)
+        run: |
+          Compress-Archive -Path artifacts\win-arm64\* -DestinationPath artifacts\Portify-portable-win-arm64.zip -Force
+
+      - name: Upload artifacts (portable x64)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Portify-portable-win-x64
+          path: artifacts/Portify-portable-win-x64.zip
+          if-no-files-found: error
+
+      - name: Upload artifacts (portable ARM64)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Portify-portable-win-arm64
+          path: artifacts/Portify-portable-win-arm64.zip
+          if-no-files-found: error
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            **/TestResults/**
+            **/*.trx
+
+  release:
+    name: GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/Portify-portable-win-x64/Portify-portable-win-x64.zip
+            artifacts/Portify-portable-win-arm64/Portify-portable-win-arm64.zip
+          generate_release_notes: true
+          draft: false
+          prerelease: false
