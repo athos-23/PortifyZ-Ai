@@ -37,7 +37,7 @@ jobs:
         run: dotnet restore ${{ env.PROJECT_NAME }}.sln
 
       - name: Build (Release, Any CPU - libs + tests)
-        run: dotnet build ${{ env.PROJECT_NAME }}.sln -c ${{ env.CONFIGURATION }} --no-restore /p:Platform=Any CPU
+        run: dotnet build ${{ env.PROJECT_NAME }}.sln -c ${{ env.CONFIGURATION }} --no-restore /p:Platform="Any CPU"
 
       - name: Test
         run: dotnet test ${{ env.PROJECT_NAME }}.sln -c ${{ env.CONFIGURATION }} --no-build --logger "trx;LogFileName=test-results.trx" --collect:"XPlat Code Coverage"
