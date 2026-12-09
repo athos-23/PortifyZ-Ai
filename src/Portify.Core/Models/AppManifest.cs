@@ -70,12 +70,15 @@ public sealed class AppManifest
 /// </summary>
 public sealed class CompatibilityInfo
 {
+    [JsonPropertyName("level")]
     public CompatibilityLevel Level { get; set; } = CompatibilityLevel.Full;
 
     /// <summary>Punteggio 0-100 di compatibilità stimato.</summary>
+    [JsonPropertyName("score")]
     public int Score { get; set; } = 100;
 
     /// <summary>Problemi rilevati (può essere vuoto).</summary>
+    [JsonPropertyName("issues")]
     public List<CompatibilityIssue> Issues { get; set; } = new();
 }
 
@@ -85,15 +88,19 @@ public sealed class CompatibilityInfo
 public sealed class CompatibilityIssue
 {
     /// <summary>Codice breve del problema (es. <c>ABS_PATH</c>, <c>SERVICE_DEP</c>).</summary>
+    [JsonPropertyName("code")]
     public string Code { get; set; } = string.Empty;
 
     /// <summary>Descrizione leggibile (già localizzata dal chiamante).</summary>
+    [JsonPropertyName("message")]
     public string Message { get; set; } = string.Empty;
 
     /// <summary>Severità del problema.</summary>
+    [JsonPropertyName("severity")]
     public IssueSeverity Severity { get; set; } = IssueSeverity.Warning;
 
     /// <summary>Percorso o valore correlato al problema, se applicabile.</summary>
+    [JsonPropertyName("detail")]
     public string Detail { get; set; } = string.Empty;
 }
 
@@ -116,11 +123,15 @@ public sealed class PortableApp
     /// <summary>Percorso assoluto della cartella dell'app (root del pacchetto portable).</summary>
     public string PackagePath { get; set; } = string.Empty;
 
+    /// <summary>Percorso di installazione, mantenuto per compatibilità con i consumer esistenti.</summary>
+    public string InstallPath { get; set; } = string.Empty;
+
     /// <summary>Spazio occupato in byte (calcolato dal repo).</summary>
     public long SizeBytes { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? LastLaunchedAt { get; set; }
+    public DateTime? LastLaunched { get; set; }
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
     /// <summary>Tag personalizzati dell'utente.</summary>
@@ -138,6 +149,7 @@ public sealed class PackageBuildResult
     public CompatibilityInfo Compatibility { get; set; } = new();
     public List<string> Warnings { get; set; } = new();
     public string? ErrorMessage { get; set; }
+    public string? Error { get; set; }
     public TimeSpan Elapsed { get; set; }
 }
 
@@ -161,6 +173,12 @@ public sealed class PackageBuildRequest
     /// <summary>Versione dell'app.</summary>
     public string AppVersion { get; set; } = "1.0.0";
 
+    /// <summary>Alias di Version usato dalle API legacy.</summary>
+    public string Version { get; set; } = "1.0.0";
+
+    /// <summary>Editore dell'app, se disponibile.</summary>
+    public string? Publisher { get; set; }
+
     /// <summary>Icona personalizzata (.ico) scelta dall'utente, oppure vuota.</summary>
     public string CustomIconPath { get; set; } = string.Empty;
 
@@ -176,6 +194,12 @@ public sealed class PackageBuildRequest
     /// <summary>Se true, non eseguire l'installer nemmeno in modalità snapshot silenziosa.</summary>
     public bool DryRun { get; set; }
 
+    /// <summary>Include i dati utente nel pacchetto quando supportato.</summary>
+    public bool IncludeUserData { get; set; }
+
+    /// <summary>Include le impostazioni del registro quando supportato.</summary>
+    public bool IncludeRegistry { get; set; }
+
     /// <summary>Token di annullamento gestito dal chiamante (non serializzato).</summary>
     [JsonIgnore]
     public CancellationToken CancellationToken { get; set; }
@@ -189,16 +213,18 @@ public enum PackageSourceType
 }
 
 /// <summary>
-/// Stato di un'unità USB rilevata da <c>IUsbManager</c>.
+/// Stato di un'unità USB rilevata dal sistema.
 /// </summary>
 public sealed class UsbDrive
 {
     public string DriveLetter { get; set; } = string.Empty;
+    public string Letter { get; set; } = string.Empty;
     public string Label { get; set; } = string.Empty;
     public string FileSystem { get; set; } = string.Empty;
     public long TotalBytes { get; set; }
     public long FreeBytes { get; set; }
     public bool IsRemovable { get; set; }
+    public string DriveType { get; set; } = string.Empty;
 }
 
 /// <summary>
