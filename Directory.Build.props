@@ -1,0 +1,28 @@
+<Project>
+
+  <PropertyGroup>
+    <Product>Portify</Product>
+    <Company>Portify Project</Company>
+    <Authors>Portify Project</Authors>
+    <Copyright>Copyright (c) 2026 Portify Project</Copyright>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <NeutralLanguage>en-US</NeutralLanguage>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <ApplicationIcon Condition="'$(ApplicationIcon)' == '' AND Exists('$(MSBuildThisFileDirectory)Assets\logo.ico')">$(MSBuildThisFileDirectory)Assets\logo.ico</ApplicationIcon>
+  </PropertyGroup>
+
+</Project>

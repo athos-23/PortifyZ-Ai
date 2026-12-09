@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Portify.App</RootNamespace>
+    <AssemblyName>Portify</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Description>Portify - WPF front-end del motore Portify.PortableEngine.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- ApplicationIcon: usa Assets/logo.ico se presente, altrimenti icona default .NET. -->
+    <ApplicationIcon Condition="Exists('$(MSBuildProjectDirectory)\Assets\logo.ico')">Assets\logo.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Portify.Core\Portify.Core.csproj" />
+    <ProjectReference Include="..\Portify.PortableEngine\Portify.PortableEngine.csproj" />
+    <ProjectReference Include="..\Portify.Infrastructure\Portify.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Assets\logo.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

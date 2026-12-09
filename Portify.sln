@@ -1,0 +1,81 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{A1A1A1A1-1111-1111-1111-111111111111}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{B2B2B2B2-2222-2222-2222-222222222222}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Portify.Core", "src\Portify.Core\Portify.Core.csproj", "{11111111-AAAA-AAAA-AAAA-111111111111}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Portify.PortableEngine", "src\Portify.PortableEngine\Portify.PortableEngine.csproj", "{22222222-AAAA-AAAA-AAAA-222222222222}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Portify.Infrastructure", "src\Portify.Infrastructure\Portify.Infrastructure.csproj", "{33333333-AAAA-AAAA-AAAA-333333333333}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Portify.App", "src\Portify.App\Portify.App.csproj", "{44444444-AAAA-AAAA-AAAA-444444444444}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Portify.Tests", "tests\Portify.Tests\Portify.Tests.csproj", "{55555555-AAAA-AAAA-AAAA-555555555555}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|ARM64 = Release|ARM64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{11111111-AAAA-AAAA-AAAA-111111111111}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11111111-AAAA-AAAA-AAAA-111111111111}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11111111-AAAA-AAAA-AAAA-111111111111}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11111111-AAAA-AAAA-AAAA-111111111111}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11111111-AAAA-AAAA-AAAA-111111111111}.Release|x64.ActiveCfg = Release|Any CPU
+		{11111111-AAAA-AAAA-AAAA-111111111111}.Release|x64.Build.0 = Release|Any CPU
+		{11111111-AAAA-AAAA-AAAA-111111111111}.Release|ARM64.ActiveCfg = Release|Any CPU
+		{11111111-AAAA-AAAA-AAAA-111111111111}.Release|ARM64.Build.0 = Release|Any CPU
+		{22222222-AAAA-AAAA-AAAA-222222222222}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22222222-AAAA-AAAA-AAAA-222222222222}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22222222-AAAA-AAAA-AAAA-222222222222}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22222222-AAAA-AAAA-AAAA-222222222222}.Release|Any CPU.Build.0 = Release|Any CPU
+		{22222222-AAAA-AAAA-AAAA-222222222222}.Release|x64.ActiveCfg = Release|Any CPU
+		{22222222-AAAA-AAAA-AAAA-222222222222}.Release|x64.Build.0 = Release|Any CPU
+		{22222222-AAAA-AAAA-AAAA-222222222222}.Release|ARM64.ActiveCfg = Release|Any CPU
+		{22222222-AAAA-AAAA-AAAA-222222222222}.Release|ARM64.Build.0 = Release|Any CPU
+		{33333333-AAAA-AAAA-AAAA-333333333333}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33333333-AAAA-AAAA-AAAA-333333333333}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33333333-AAAA-AAAA-AAAA-333333333333}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33333333-AAAA-AAAA-AAAA-333333333333}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33333333-AAAA-AAAA-AAAA-333333333333}.Release|x64.ActiveCfg = Release|Any CPU
+		{33333333-AAAA-AAAA-AAAA-333333333333}.Release|x64.Build.0 = Release|Any CPU
+		{33333333-AAAA-AAAA-AAAA-333333333333}.Release|ARM64.ActiveCfg = Release|Any CPU
+		{33333333-AAAA-AAAA-AAAA-333333333333}.Release|ARM64.Build.0 = Release|Any CPU
+		{44444444-AAAA-AAAA-AAAA-444444444444}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{44444444-AAAA-AAAA-AAAA-444444444444}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{44444444-AAAA-AAAA-AAAA-444444444444}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{44444444-AAAA-AAAA-AAAA-444444444444}.Release|Any CPU.Build.0 = Release|Any CPU
+		{44444444-AAAA-AAAA-AAAA-444444444444}.Release|x64.ActiveCfg = Release|x64
+		{44444444-AAAA-AAAA-AAAA-444444444444}.Release|x64.Build.0 = Release|x64
+		{44444444-AAAA-AAAA-AAAA-444444444444}.Release|ARM64.ActiveCfg = Release|ARM64
+		{44444444-AAAA-AAAA-AAAA-444444444444}.Release|ARM64.Build.0 = Release|ARM64
+		{55555555-AAAA-AAAA-AAAA-555555555555}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{55555555-AAAA-AAAA-AAAA-555555555555}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{55555555-AAAA-AAAA-AAAA-555555555555}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{55555555-AAAA-AAAA-AAAA-555555555555}.Release|Any CPU.Build.0 = Release|Any CPU
+		{55555555-AAAA-AAAA-AAAA-555555555555}.Release|x64.ActiveCfg = Release|Any CPU
+		{55555555-AAAA-AAAA-AAAA-555555555555}.Release|x64.Build.0 = Release|Any CPU
+		{55555555-AAAA-AAAA-AAAA-555555555555}.Release|ARM64.ActiveCfg = Release|Any CPU
+		{55555555-AAAA-AAAA-AAAA-555555555555}.Release|ARM64.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{11111111-AAAA-AAAA-AAAA-111111111111} = {A1A1A1A1-1111-1111-1111-111111111111}
+		{22222222-AAAA-AAAA-AAAA-222222222222} = {A1A1A1A1-1111-1111-1111-111111111111}
+		{33333333-AAAA-AAAA-AAAA-333333333333} = {A1A1A1A1-1111-1111-1111-111111111111}
+		{44444444-AAAA-AAAA-AAAA-444444444444} = {A1A1A1A1-1111-1111-1111-111111111111}
+		{55555555-AAAA-AAAA-AAAA-555555555555} = {B2B2B2B2-2222-2222-2222-222222222222}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C4F4C4F4-4444-4444-4444-444444444444}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,92 @@
+<UserControl x:Class="Portify.App.Views.Pages.PortableCreatorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lex="clr-namespace:Portify.App.Converters"
+             xmlns:m="clr-namespace:Portify.Core.Models;assembly=Portify.Core"
+             Background="{StaticResource BrushBgBlack}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="32">
+        <StackPanel MaxWidth="800">
+
+            <TextBlock Text="{lex:Localize creator.title}" Style="{StaticResource HeaderText}" Margin="0,0,0,24" />
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <Label Content="{lex:Localize creator.source}" Foreground="{StaticResource BrushFgSecondary}" />
+                    <DockPanel LastChildFill="True" Margin="0,4,0,0">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}"
+                                Content="{lex:Localize common.browse}" Margin="8,0,0,0"
+                                Command="{Binding BrowseSourceCommand}" />
+                        <TextBox Style="{StaticResource DarkTextBox}" Text="{Binding SourcePath, UpdateSourceTrigger=PropertyChanged}" />
+                    </DockPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <RadioButton Content="Folder" IsChecked="{Binding SourceType, Converter={x:Static lex:EnumToBoolConverter.Instance}, ConverterParameter={x:Static m:PackageSourceType.Folder}, Mode=TwoWay}" Margin="0,0,16,0" Foreground="{StaticResource BrushFgPrimary}" />
+                        <RadioButton Content="EXE Installer" IsChecked="{Binding SourceType, Converter={x:Static lex:EnumToBoolConverter.Instance}, ConverterParameter={x:Static m:PackageSourceType.ExeInstaller}, Mode=TwoWay}" Margin="0,0,16,0" Foreground="{StaticResource BrushFgPrimary}" />
+                        <RadioButton Content="MSI Installer" IsChecked="{Binding SourceType, Converter={x:Static lex:EnumToBoolConverter.Instance}, ConverterParameter={x:Static m:PackageSourceType.MsiInstaller}, Mode=TwoWay}" Foreground="{StaticResource BrushFgPrimary}" />
+                    </StackPanel>
+
+                    <Label Content="Relative executable (folder mode)" Foreground="{StaticResource BrushFgSecondary}" Margin="0,12,0,0" />
+                    <TextBox Style="{StaticResource DarkTextBox}" Text="{Binding RelativeExecutable}" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <Label Content="App name" Foreground="{StaticResource BrushFgSecondary}" />
+                    <TextBox Style="{StaticResource DarkTextBox}" Text="{Binding AppName}" />
+                    <Label Content="Version" Foreground="{StaticResource BrushFgSecondary}" Margin="0,8,0,0" />
+                    <TextBox Style="{StaticResource DarkTextBox}" Text="{Binding AppVersion}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <Label Content="{lex:Localize creator.dest}" Foreground="{StaticResource BrushFgSecondary}" />
+                    <DockPanel LastChildFill="True" Margin="0,4,0,0">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}"
+                                Content="{lex:Localize common.browse}" Margin="8,0,0,0"
+                                Command="{Binding BrowseDestCommand}" />
+                        <TextBox Style="{StaticResource DarkTextBox}" Text="{Binding DestinationPath}" />
+                    </DockPanel>
+
+                    <Label Content="{lex:Localize creator.icon}" Foreground="{StaticResource BrushFgSecondary}" Margin="0,12,0,0" />
+                    <DockPanel LastChildFill="True" Margin="0,4,0,0">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}"
+                                Content="{lex:Localize common.browse}" Margin="8,0,0,0"
+                                Command="{Binding BrowseIconCommand}" />
+                        <TextBox Style="{StaticResource DarkTextBox}" Text="{Binding CustomIconPath}" />
+                    </DockPanel>
+
+                    <CheckBox Content="{lex:Localize creator.dryRun}" IsChecked="{Binding DryRun}"
+                              Foreground="{StaticResource BrushFgPrimary}" Margin="0,12,0,0" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                <Button Style="{StaticResource SecondaryButton}" Content="{lex:Localize creator.analyze}"
+                        Command="{Binding AnalyzeCommand}" Margin="0,0,8,0" />
+                <Button Style="{StaticResource PrimaryButton}" Content="{lex:Localize creator.build}"
+                        Command="{Binding BuildCommand}" />
+            </StackPanel>
+
+            <ProgressBar Value="{Binding Progress}" Maximum="100" Height="6" Margin="0,0,0,8"
+                         Foreground="{StaticResource BrushAccent}" Background="{StaticResource BrushBgCarbon}" />
+            <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource BrushFgSecondary}" Margin="0,0,0,16" />
+
+            <Border Style="{StaticResource Card}" Visibility="{Binding Compatibility, Converter={x:Static lex:NullToCollapsedConverter.Instance}}">
+                <StackPanel>
+                    <TextBlock Text="Compatibility" FontWeight="SemiBold" Foreground="{StaticResource BrushFgPrimary}" />
+                    <TextBlock Text="{Binding CompatibilityLevelText}" Foreground="{StaticResource BrushAccent}" FontSize="18" Margin="0,8,0,0" />
+                    <ItemsControl ItemsSource="{Binding Issues}" Margin="0,8,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" Foreground="{StaticResource BrushFgSecondary}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

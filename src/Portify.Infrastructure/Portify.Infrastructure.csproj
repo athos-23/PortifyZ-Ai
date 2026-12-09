@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Portify.Infrastructure</RootNamespace>
+    <AssemblyName>Portify.Infrastructure</AssemblyName>
+    <Description>Portify infrastructure: SQLite, localization, logging, USB, backup.</Description>
+    <UseWindowsForms>false</UseWindowsForms>
+    <UseWPF>false</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Portify.Core\Portify.Core.csproj" />
+    <ProjectReference Include="..\Portify.PortableEngine\Portify.PortableEngine.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+    <PackageReference Include="System.Text.Json" Version="10.0.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,78 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- Le chiavi WPF sono statiche e stabili. I valori di default sono in italiano;
+         la vista mostra sempre la lingua corrente tramite binding al LocalizationService
+         (vedi LocalizeExtension). Qui sotto forniamo valori di fallback. -->
+
+    <sys:String x:Key="app.title">Portify</sys:String>
+    <sys:String x:Key="app.subtitle">Portable Application Creator &amp; Manager</sys:String>
+
+    <sys:String x:Key="nav.dashboard">Dashboard</sys:String>
+    <sys:String x:Key="nav.manager">Libreria</sys:String>
+    <sys:String x:Key="nav.creator">Crea Portable</sys:String>
+    <sys:String x:Key="nav.compat">Compatibilità</sys:String>
+    <sys:String x:Key="nav.launcher">Avvio</sys:String>
+    <sys:String x:Key="nav.usb">USB</sys:String>
+    <sys:String x:Key="nav.backup">Backup</sys:String>
+    <sys:String x:Key="nav.settings">Impostazioni</sys:String>
+
+    <sys:String x:Key="dashboard.title">Dashboard</sys:String>
+    <sys:String x:Key="dashboard.appCount">Applicazioni</sys:String>
+    <sys:String x:Key="dashboard.recent">Usate di recente</sys:String>
+    <sys:String x:Key="dashboard.size">Spazio occupato</sys:String>
+    <sys:String x:Key="dashboard.running">In esecuzione</sys:String>
+
+    <sys:String x:Key="manager.title">Libreria applicazioni</sys:String>
+    <sys:String x:Key="manager.search">Cerca...</sys:String>
+    <sys:String x:Key="manager.add">Aggiungi</sys:String>
+    <sys:String x:Key="manager.remove">Rimuovi</sys:String>
+    <sys:String x:Key="manager.launch">Avvia</sys:String>
+    <sys:String x:Key="manager.edit">Modifica</sys:String>
+    <sys:String x:Key="manager.empty">Nessuna applicazione. Crea o importa una app portable.</sys:String>
+
+    <sys:String x:Key="creator.title">Crea applicazione portable</sys:String>
+    <sys:String x:Key="creator.source">Sorgente</sys:String>
+    <sys:String x:Key="creator.dest">Destinazione</sys:String>
+    <sys:String x:Key="creator.icon">Icona</sys:String>
+    <sys:String x:Key="creator.analyze">Analizza</sys:String>
+    <sys:String x:Key="creator.build">Crea pacchetto</sys:String>
+    <sys:String x:Key="creator.dryRun">Solo simulazione</sys:String>
+
+    <sys:String x:Key="compat.title">Compatibility Checker</sys:String>
+    <sys:String x:Key="compat.analyze">Analizza</sys:String>
+    <sys:String x:Key="compat.level.full">Compatibilità piena</sys:String>
+    <sys:String x:Key="compat.level.partial">Parzialmente compatibile</sys:String>
+    <sys:String x:Key="compat.level.limited">Compatibilità limitata</sys:String>
+    <sys:String x:Key="compat.level.notportable">Non portable</sys:String>
+
+    <sys:String x:Key="usb.title">Gestione USB</sys:String>
+    <sys:String x:Key="usb.refresh">Aggiorna</sys:String>
+    <sys:String x:Key="usb.export">Esporta su USB</sys:String>
+    <sys:String x:Key="usb.space">Spazio libero</sys:String>
+
+    <sys:String x:Key="backup.title">Backup Manager</sys:String>
+    <sys:String x:Key="backup.all">Backup completo</sys:String>
+    <sys:String x:Key="backup.selective">Backup selettivo</sys:String>
+    <sys:String x:Key="backup.restore">Ripristina</sys:String>
+    <sys:String x:Key="backup.verify">Verifica</sys:String>
+
+    <sys:String x:Key="settings.title">Impostazioni</sys:String>
+    <sys:String x:Key="settings.language">Lingua</sys:String>
+    <sys:String x:Key="settings.theme">Tema</sys:String>
+    <sys:String x:Key="settings.about">Informazioni</sys:String>
+
+    <sys:String x:Key="common.ok">OK</sys:String>
+    <sys:String x:Key="common.cancel">Annulla</sys:String>
+    <sys:String x:Key="common.close">Chiudi</sys:String>
+    <sys:String x:Key="common.browse">Sfoglia...</sys:String>
+    <sys:String x:Key="common.confirm">Conferma</sys:String>
+    <sys:String x:Key="common.delete">Elimina</sys:String>
+    <sys:String x:Key="common.save">Salva</sys:String>
+    <sys:String x:Key="common.error">Errore</sys:String>
+    <sys:String x:Key="common.warning">Attenzione</sys:String>
+    <sys:String x:Key="common.success">Operazione completata</sys:String>
+    <sys:String x:Key="common.inprogress">In corso...</sys:String>
+
+</ResourceDictionary>

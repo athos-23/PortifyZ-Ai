@@ -1,0 +1,68 @@
+<Window x:Class="Portify.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lex="clr-namespace:Portify.App.Converters"
+        xmlns:vm="clr-namespace:Portify.App.ViewModels"
+        xmlns:pages="clr-namespace:Portify.App.Views.Pages"
+        Title="{lex:Localize app.title}"
+        Height="720" Width="1180"
+        MinHeight="600" MinWidth="980"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BrushBgBlack}"
+        WindowStyle="SingleBorderWindow"
+        UseLayoutRounding="True">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="{StaticResource BrushBgAnthracite}">
+            <DockPanel LastChildFill="True">
+                <!-- Brand -->
+                <Border DockPanel.Dock="Top" Padding="20,24,20,20">
+                    <StackPanel>
+                        <TextBlock Text="{lex:Localize app.title}" FontSize="22" FontWeight="SemiBold"
+                                   Foreground="{StaticResource BrushFgPrimary}" />
+                        <TextBlock Text="{lex:Localize app.subtitle}" FontSize="11"
+                                   Foreground="{StaticResource BrushFgSecondary}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <Border DockPanel.Dock="Top" Height="1" Background="{StaticResource BrushBorder}" Margin="16,0" />
+
+                <!-- Nav items -->
+                <StackPanel Margin="12,16,12,12">
+                    <RadioButton Style="{StaticResource SidebarItem}" GroupName="nav"
+                                 Content="{lex:Localize nav.dashboard}" IsChecked="True"
+                                 Command="{Binding NavigateCommand}" CommandParameter="dashboard" />
+                    <RadioButton Style="{StaticResource SidebarItem}" GroupName="nav"
+                                 Content="{lex:Localize nav.manager}"
+                                 Command="{Binding NavigateCommand}" CommandParameter="manager" />
+                    <RadioButton Style="{StaticResource SidebarItem}" GroupName="nav"
+                                 Content="{lex:Localize nav.creator}"
+                                 Command="{Binding NavigateCommand}" CommandParameter="creator" />
+                    <RadioButton Style="{StaticResource SidebarItem}" GroupName="nav"
+                                 Content="{lex:Localize nav.compat}"
+                                 Command="{Binding NavigateCommand}" CommandParameter="compat" />
+                    <RadioButton Style="{StaticResource SidebarItem}" GroupName="nav"
+                                 Content="{lex:Localize nav.usb}"
+                                 Command="{Binding NavigateCommand}" CommandParameter="usb" />
+                    <RadioButton Style="{StaticResource SidebarItem}" GroupName="nav"
+                                 Content="{lex:Localize nav.backup}"
+                                 Command="{Binding NavigateCommand}" CommandParameter="backup" />
+                    <RadioButton Style="{StaticResource SidebarItem}" GroupName="nav"
+                                 Content="{lex:Localize nav.settings}"
+                                 Command="{Binding NavigateCommand}" CommandParameter="settings" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Content area -->
+        <Border Grid.Column="1" Background="{StaticResource BrushBgBlack}">
+            <ContentControl Content="{Binding CurrentPage}" />
+        </Border>
+    </Grid>
+</Window>

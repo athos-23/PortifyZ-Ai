@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='windows-1252'?>
+<!--
+  WiX installer per Portify.
+  Compilabile su GitHub Actions (windows-latest) senza Visual Studio installato localmente,
+  tramite `wix build installer\Portify.wixobj` dopo candle/light o direttamente con `wix build`.
+  L'icona utilizzata è Assets/logo.ico se presente.
+-->
+<Wix xmlns='http://schemas.microsoft.com/wix/2006/wi'>
+  <Product Id='*'
+           Name='Portify'
+           Language='1033'
+           Version='$(var.Version)'
+           Manufacturer='Portify Project'
+           UpgradeCode='7E6A1B2C-3D4E-5F60-8A9B-0C1D2E3F4051'>
+
+    <Package Id='*'
+             Description='Portify - Portable Application Creator & Manager'
+             Manufacturer='Portify Project'
+             InstallerVersion='500'
+             Compressed='yes'
+             InstallScope='perUser'
+             Keywords='Portify,Portable,WPF'
+             Languages='1033,1040' />
+
+    <MajorUpgrade DowngradeErrorMessage='A newer version of Portify is already installed.'
+                  AllowSameVersion='yes' />
+    <Media Id='1' Cabinet='portify.cab' EmbedCab='yes' />
+
+    <!-- Icona del programma (anche dell'installer in Add/Remove Programs) -->
+    <Icon Id='portify.ico' SourceFile='..\Assets\logo.ico' />
+    <Property Id='ARPPRODUCTICON' Value='portify.ico' />
+
+    <Directory Id='TARGETDIR' Name='SourceDir'>
+      <Directory Id='LocalAppDataFolder'>
+        <Directory Id='INSTALLDIR' Name='Portify'>
+          <Component Id='MainExecutable' Guid='8A7B6C5D-4E3F-2A1B-9C8D-7E6F5A4B3C2D'>
+            <File Id='PortifyExe' Name='Portify.exe' Source='$(var.PublishDir)Portify.exe' KeyPath='yes'>
+              <Shortcut Id='StartMenuShortcut'
+                        Directory='ProgramMenuDir'
+                        Name='Portify'
+                        WorkingDirectory='INSTALLDIR'
+                        Icon='portify.ico'
+                        Advertise='yes' />
+              <Shortcut Id='DesktopShortcut'
+                        Directory='DesktopFolder'
+                        Name='Portify'
+                        WorkingDirectory='INSTALLDIR'
+                        Icon='portify.ico'
+                        Advertise='yes' />
+            </File>
+            <File Name='Portify.dll' Source='$(var.PublishDir)Portify.dll' />
+            <File Name='Portify.Core.dll' Source='$(var.PublishDir)Portify.Core.dll' />
+            <File Name='Portify.PortableEngine.dll' Source='$(var.PublishDir)Portify.PortableEngine.dll' />
+            <File Name='Portify.Infrastructure.dll' Source='$(var.PublishDir)Portify.Infrastructure.dll' />
+            <File Name='Microsoft.Data.Sqlite.dll' Source='$(var.PublishDir)Microsoft.Data.Sqlite.dll' />
+            <File Name='app.manifest' Source='$(var.PublishDir)Portify.app.manifest' />
+          </Component>
+        </Directory>
+      </Directory>
+
+      <Directory Id='ProgramMenuFolder'>
+        <Directory Id='ProgramMenuDir' Name='Portify' />
+      </Directory>
+
+      <Directory Id='DesktopFolder' Name='Desktop' />
+    </Directory>
+
+    <DirectoryRef Id='ProgramMenuDir'>
+      <Component Id='ProgramMenuDirComp' Guid='9B8C7D6E-5F4A-3B2C-1D0E-9F8E7D6C5B4A'>
+        <RemoveFolder Id='ProgramMenuDir' On='uninstall' />
+        <RegistryValue Root='HKCU' Key='Software\Portify' Name='installed' Type='integer' Value='1' KeyPath='yes' />
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id='Complete' Title='Portify' Level='1'>
+      <ComponentRef Id='MainExecutable' />
+      <ComponentRef Id='ProgramMenuDirComp' />
+    </Feature>
+
+    <UI>
+      <UIRef Id='WixUI_InstallDir' />
+      <Property Id='WIXUI_INSTALLDIR' Value='INSTALLDIR' />
+      <SkipLaunch />
+    </UI>
+
+    <Property Id='WIXUI_EXITDIALOGOPTIONALCHECKBOX' Value='1' />
+    <Property Id='WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT' Value='Launch Portify' />
+    <CustomAction Id='LaunchPortify'
+                  FileKey='PortifyExe'
+                  ExeCommand='' />
+    <InstallExecuteSequence>
+      <Custom Action='LaunchPortify' After='InstallFinalize'>WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed</Custom>
+    </InstallExecuteSequence>
+  </Product>
+</Wix>
