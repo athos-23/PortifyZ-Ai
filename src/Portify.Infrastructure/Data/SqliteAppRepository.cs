@@ -1,4 +1,6 @@
 using System.Text.Json;
+using Portify.Core.Enums;
+using Portify.Core.Interfaces;
 using Portify.Core.Models;
 
 namespace Portify.Infrastructure.Data;
